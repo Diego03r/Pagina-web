@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TecnoStore Pro - Tienda Online Premium</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.10.0/font/bootstrap-icons.min.css" rel="stylesheet" />
+  
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#"><i class="bi bi-shop me-2"></i>TecnoStore Pro</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+  
+      <div class="collapse navbar-collapse" id="navbarMenu">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="#hero">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="#productos-section">Productos</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contacto-section">Contacto</a></li>
+          <li class="nav-item">
+            <a class="nav-link position-relative" href="#" id="carrito-btn" data-bs-toggle="modal" data-bs-target="#carritoModal">
+              <i class="bi bi-cart3 me-1"></i>Carrito 
+              <span class="badge bg-danger" id="carrito-count">0</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero-section" id="hero">
+    <div class="container hero-content">
+      <div class="row align-items-center">
+        <div class="col-lg-6">
+          <h1 class="display-4 fw-bold mb-4">Descubre la Tecnología del Futuro</h1>
+          <p class="lead mb-4">Los mejores productos tecnológicos con la calidad y garantía que mereces. Envío gratis a toda Colombia.</p>
+          <a href="#productos-section" class="btn btn-light btn-lg rounded-pill px-4">
+            <i class="bi bi-arrow-down me-2"></i>Ver Productos
+          </a>
+        </div>
+        <div class="col-lg-6 text-center">
+          <i class="bi bi-phone" style="font-size: 10rem; opacity: 0.3;"></i>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Productos Section -->
+  <div class="container my-5" id="productos-section" style="margin-top: 7rem !important;">
+    <div class="text-center mb-5">
+      <h2 class="display-5 fw-bold mb-3">Productos Destacados</h2>
+      <p class="lead text-muted">Encuentra la tecnología perfecta para ti</p>
+    </div>
+
+    <!-- Filtro de categorías -->
+    <div class="mb-5 text-center">
+      <button class="filtro-btn active" data-categoria="todos">
+        <i class="bi bi-grid-3x3-gap category-icon"></i>Todos
+      </button>
+      <button class="filtro-btn" data-categoria="electronica">
+        <i class="bi bi-phone category-icon"></i>Electrónica
+      </button>
+      <button class="filtro-btn" data-categoria="audio">
+        <i class="bi bi-headphones category-icon"></i>Audio
+      </button>
+      <button class="filtro-btn" data-categoria="computacion">
+        <i class="bi bi-laptop category-icon"></i>Computación
+      </button>
+      <button class="filtro-btn" data-categoria="wearables">
+        <i class="bi bi-smartwatch category-icon"></i>Wearables
+      </button>
+    </div>
+
+    <!-- Productos -->
+    <div class="row g-4" id="productos-container"></div>
+  </div>
+
+  <!-- Contacto Section -->
+  <div class="container" id="contacto-section">
+    <div class="contact-section">
+      <h2 class="display-6 fw-bold text-center mb-4">
+        <i class="bi bi-envelope-heart me-3"></i>Contáctanos
+      </h2>
+      <form id="form-contacto" class="mx-auto" style="max-width: 600px;">
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label for="nombre" class="form-label fw-semibold">Nombre</label>
+            <input type="text" id="nombre" class="form-control" required placeholder="Tu nombre completo" />
+          </div>
+          <div class="col-md-6 mb-3">
+            <label for="email" class="form-label fw-semibold">Correo electrónico</label>
+            <input type="email" id="email" class="form-control" required placeholder="tu@email.com" />
+          </div>
+        </div>
+        <div class="mb-3">
+          <label for="mensaje" class="form-label fw-semibold">Mensaje</label>
+          <textarea id="mensaje" class="form-control" rows="4" required placeholder="Cuéntanos cómo podemos ayudarte..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary w-100 py-3">
+          <div class="loading-spinner" id="loading-spinner"></div>
+          <i class="bi bi-send me-2"></i>Enviar Mensaje
+        </button>
+      </form>
+      <div id="contacto-alert" class="alert alert-success mt-3 d-none rounded-pill text-center" role="alert">
+        <i class="bi bi-check-circle me-2"></i>¡Mensaje enviado con éxito!
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal carrito -->
+  <div class="modal fade" id="carritoModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title"><i class="bi bi-cart-check me-2"></i>Tu Carrito de Compras</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body" id="carrito-body">
+          <!-- Productos del carrito -->
+        </div>
+        <div class="modal-footer">
+          <h4 class="me-auto" id="carrito-total">Total: $0.00</h4>
+          <button type="button" class="btn btn-secondary rounded-pill" data-bs-dismiss="modal">
+            <i class="bi bi-x-lg me-1"></i>Cerrar
+          </button>
+          <button type="button" class="btn btn-success rounded-pill px-4" id="btn-comprar">
+            <i class="bi bi-credit-card me-2"></i>Comprar Ahora
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Cart Button -->
+  <div class="floating-badge d-lg-none" data-bs-toggle="modal" data-bs-target="#carritoModal">
+    <i class="bi bi-cart3"></i>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-white py-5 mt-5">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4">
+          <h5><i class="bi bi-shop me-2"></i>TecnoStore Pro</h5>
+          <p>Tu tienda de confianza para tecnología premium.</p>
+        </div>
+        <div class="col-md-4">
+          <h6>Contacto</h6>
+          <p><i class="bi bi-telephone me-2"></i>+57 320 961 0173</p>
+          <p><i class="bi bi-envelope me-2"></i>info@tecnostore.com</p>
+        </div>
+        <div class="col-md-4">
+          <h6>Síguenos</h6>
+          <div class="d-flex gap-3">
+            <i class="bi bi-facebook fs-4"></i>
+            <i class="bi bi-instagram fs-4"></i>
+            <i class="bi bi-twitter fs-4"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
